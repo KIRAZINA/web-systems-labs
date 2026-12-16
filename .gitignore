@@ -1,0 +1,13 @@
+﻿# Службові каталоги та локальне середовище розробки
+nbproject/
+vendor/
+node_modules/
+.DS_Store
+
+# Сирі скриншоти не потрапляють у репозиторій
+reports/screenshots_lab1/
+
+# Локальні інструменти
+.tools/
+__pycache__/
+*.pyc
