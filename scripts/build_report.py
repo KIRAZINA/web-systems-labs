@@ -106,6 +106,13 @@ def write_paragraph(p, text, size=12, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT,
 def update_title_page(doc, template):
     src = template.paragraphs
     dst = doc.paragraphs
+    # The template's revision line is typographically split into runs; replace
+    # the whole paragraph so both instances of the old 2023 year disappear.
+    for idx in (16, 21):
+        p = dst[idx]
+        clear_paragraph_content(p)
+        run = p.add_run(" «___»   __________2026" if idx == 16 else " «___»   _________2026")
+        set_run_font(run, "Times New Roman", 14)
     mapping = {
         8: "Лабораторна робота № 1",
         9: "Інструменти для розробки проекту web-додатку. Створення нового проекту. Використання та налаштування XAMPP",
@@ -115,7 +122,6 @@ def update_title_page(doc, template):
         13: "",
         19: "студент гр. КН01-25-М",
         20: "Зінченко Кирило Русланович",
-        21: " «___»   _________2026",
         26: "2026 р.",
     }
     for idx, text in mapping.items():
@@ -213,17 +219,16 @@ def add_code(doc, code, caption=None):
     cell = table.cell(0, 0)
     set_cell_shading(cell, "F7F9FC")
     set_cell_border(cell, "B8C4D4", "6")
-    p = cell.paragraphs[0]
-    set_para_format(p, WD_ALIGN_PARAGRAPH.LEFT, line=1.0, before=2, after=2)
+    # One Word paragraph per source line: explicit line breaks are avoided because
+    # some viewers flatten runs containing w:br back into a single display line.
     lines = code.rstrip("\n").splitlines()
     for i, line in enumerate(lines):
-        if i:
-            p.add_run().add_break()
-        # Wrap long technical strings at safe boundaries for the A4 text width.
-        line = line.replace("<?= htmlspecialchars(", "<?=\n                htmlspecialchars(")
-        if len(line) > 96:
+        p = cell.paragraphs[0] if i == 0 else cell.add_paragraph()
+        set_para_format(p, WD_ALIGN_PARAGRAPH.LEFT, line=1.0, before=0, after=0)
+        text = line if line else " "
+        if len(text) > 96:
             pieces = []
-            remaining = line
+            remaining = text
             while len(remaining) > 96:
                 cut = remaining.rfind(" ", 0, 96)
                 if cut < 40:
@@ -232,12 +237,12 @@ def add_code(doc, code, caption=None):
                 remaining = remaining[cut:].lstrip()
             pieces.append(remaining)
             for j, piece in enumerate(pieces):
-                if j:
-                    p.add_run().add_break()
                 r = p.add_run(piece if piece else " ")
-                set_run_font(r, "Consolas", 10)
+                set_run_font(r, "Consolas", 8)
+                if j < len(pieces) - 1:
+                    r.add_break()
         else:
-            r = p.add_run(line if line else " ")
+            r = p.add_run(text)
             set_run_font(r, "Consolas", 10)
     spacer = doc.add_paragraph()
     set_para_format(spacer, after=0, line=1.0)
@@ -379,8 +384,8 @@ def main():
     add_figure(doc, "01_tools_versions.png", "Рисунок 1.1 – Перевірка версій встановлених інструментів розробки", width_cm=16)
 
     add_heading(doc, "2. Створення структури проєкту та робота з Git/GitHub", level=2)
-    add_para(doc, "У корені створено репозиторій із білкою main і віддаленим origin https://github.com/KIRAZINA/web-systems-labs.git. Розроблено структуру каталогів: lab-01/src для вихідних файлів, lab-01/dist для готових файлів, які обслуговує веб-сервер, reports для звіту та reports/screenshots_lab1 для сирих скриншотів. Створено .gitignore, що виключає службові та локальні каталоги (nbproject/, vendor/, node_modules/, .DS_Store, reports/screenshots_lab1/, .tools/), а також навчальні шаблони.")
-    add_para(doc, "Демонстрацію роботи з Git виконано у кілька етапів: створено початковий коміт із тестовим виразом <?php echo 'hello world';, наступним комітом додано виведення ПІБ студента та шифру групи, після чого виконано git revert (відкат змін до hello world) і повторне застосування змін комітом Reapply. Історія комітів, зміни файлу, відкат і публікація в GitHub показані на рисунку 1.2. Структура проєкту та вміст .gitignore — на рисунку 1.3.")
+    add_para(doc, "У корені створено репозиторій із гілкою main і віддаленим origin https://github.com/KIRAZINA/web-systems-labs.git. Розроблено структуру каталогів: lab-01/src для вихідних файлів, lab-01/dist для готових файлів, які обслуговує веб-сервер, reports для звіту та reports/screenshots_lab1 для сирих скриншотів. Створено .gitignore, що виключає службові та локальні каталоги (nbproject/, vendor/, node_modules/, .DS_Store, reports/screenshots_lab1/, .tools/), а також навчальні шаблони.")
+    add_para(doc, "Демонстрацію роботи з Git виконано у кілька етапів: створено початковий коміт із тестовим виразом <?php echo 'hello world';, наступним комітом додано виведення ПІБ студента та шифру групи, після чого виконано git revert (відкат змін до hello world) і повторне застосування змін комітом Reapply. Структура проєкту та вміст .gitignore показані на рисунку 1.2. Історія комітів, зміни файлу, відкат і публікація в GitHub — на рисунку 1.3.")
     add_code(doc, """.gitignore
 nbproject/
 vendor/
