@@ -1,0 +1,161 @@
+:root {
+    --app-bg: #f4f6fb;
+    --ink: #172033;
+    --muted: #5b6b82;
+    --brand: #335cff;
+    --card-radius: 1rem;
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.app-main {
+    max-width: 1180px;
+}
+
+.hero-panel {
+    background: linear-gradient(120deg, #335cff 0%, #6f86ff 100%);
+    color: #fff;
+    border-radius: var(--card-radius);
+    padding: 1.75rem 2rem;
+    box-shadow: 0 10px 24px rgba(51, 92, 255, .22);
+}
+
+.hero-panel .lead {
+    color: rgba(255, 255, 255, .92);
+}
+
+.stat-card {
+    border: 0;
+    border-radius: var(--card-radius);
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(23, 32, 51, .08);
+    height: 100%;
+}
+
+.stat-card .value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.pattern-card {
+    border: 0;
+    border-left: 4px solid var(--brand);
+    border-radius: .75rem;
+    box-shadow: 0 4px 14px rgba(23, 32, 51, .07);
+    height: 100%;
+}
+
+.pattern-card .pattern-name {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.pattern-card .pattern-classes {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .82rem;
+    color: var(--brand);
+}
+
+.section-card {
+    border: 0;
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 16px rgba(23, 32, 51, .08);
+}
+
+.arch-box {
+    border: 1px solid #d7deec;
+    border-radius: .75rem;
+    padding: .65rem .75rem;
+    background: #fbfcff;
+    height: 100%;
+}
+
+.arch-box .arch-layer {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.arch-box .arch-title {
+    font-weight: 700;
+}
+
+.arch-box .arch-classes {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .78rem;
+    color: var(--brand);
+}
+
+.arch-arrow {
+    text-align: center;
+    color: var(--brand);
+    font-size: 1.4rem;
+    line-height: 1;
+    margin: .35rem 0;
+}
+
+.solid-badge {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: .65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brand);
+    flex: none;
+}
+
+.code-box {
+    background: #111827;
+    color: #e5e7eb;
+    border-radius: .75rem;
+    padding: 1rem 1.25rem;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .82rem;
+    line-height: 1.5;
+    max-height: 420px;
+    overflow: auto;
+    white-space: pre;
+}
+
+.log-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    padding: .75rem 1rem;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .82rem;
+    line-height: 1.55;
+    max-height: 320px;
+    overflow: auto;
+}
+
+.log-box .alert-line {
+    color: #b42318;
+    font-weight: 600;
+}
+
+.table-note {
+    font-size: .84rem;
+    color: var(--muted);
+}
+
+.app-footer {
+    background: #fff;
+    border-top: 1px solid #e4e9f2;
+    color: var(--muted);
+}

@@ -8,9 +8,11 @@ node_modules/
 reports/screenshots_lab1/
 reports/screenshots_lab2/
 reports/screenshots_lab3/
+reports/screenshots_lab4/
 reports/_preview/
 reports/_preview_lab2/
 reports/_preview_lab3/
+reports/_preview_lab4/
 reports/*.pdf
 
 # Локальні інструменти

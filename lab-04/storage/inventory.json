@@ -1,0 +1,66 @@
+{
+    "products": {
+        "SKU-EL-001": {
+            "sku": "SKU-EL-001",
+            "name": "Механічна клавіатура",
+            "category": "Електроніка",
+            "price_kop": 245000,
+            "quantity": 17,
+            "attributes": {
+                "warranty_months": 36,
+                "voltage": 220,
+                "color": "Сірий",
+                "manufacturer": "Keychron",
+                "switch": "Brown",
+                "warranty_years": 3
+            }
+        },
+        "SKU-EL-003": {
+            "sku": "SKU-EL-003",
+            "name": "USB-C кабель 2 м",
+            "category": "Електроніка",
+            "price_kop": 29900,
+            "quantity": 2,
+            "attributes": {
+                "warranty_months": 12,
+                "voltage": 220,
+                "color": "Білий",
+                "manufacturer": "Anker",
+                "length_m": 2,
+                "warranty_years": 1
+            }
+        },
+        "SKU-FD-002": {
+            "sku": "SKU-FD-002",
+            "name": "Кава арабіка 500 г",
+            "category": "Продукти",
+            "price_kop": 38950,
+            "quantity": 13,
+            "attributes": {
+                "weight_grams": 500,
+                "shelf_life_days": 180,
+                "storage": "Сухе прохолодне місце",
+                "roast": "Середній",
+                "organic": false
+            }
+        },
+        "SKU-FD-004": {
+            "sku": "SKU-FD-004",
+            "name": "Горіхи мигдаль 200 г",
+            "category": "Продукти",
+            "price_kop": 21900,
+            "quantity": 7,
+            "attributes": {
+                "weight_grams": 200,
+                "shelf_life_days": 240,
+                "storage": "Кімнатна температура",
+                "organic": true
+            }
+        }
+    },
+    "meta": {
+        "updated_at": "2026-12-17T00:27:14+01:00",
+        "storage": "JsonFileProductRepository",
+        "products_count": 4
+    }
+}
