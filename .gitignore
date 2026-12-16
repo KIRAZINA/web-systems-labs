@@ -4,8 +4,10 @@ vendor/
 node_modules/
 .DS_Store
 
-# Сирі скриншоти не потрапляють у репозиторій
+# Сирі скриншоти та службові прев’ю не потрапляють у репозиторій
 reports/screenshots_lab1/
+reports/_preview/
+reports/*.pdf
 
 # Локальні інструменти
 .tools/
