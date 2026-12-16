@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Записник — Головна</title>
+    <!-- Bootstrap 5.3.2 CSS, локальна копія з CDN jsDelivr -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Записник</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Відкрити меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0 align-items-md-center gap-md-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="form.html">Додати</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">Показати</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-filter="all">Усі</a></li>
+                            <li><a class="dropdown-item" href="#" data-filter="important">Важливі</a></li>
+                            <li><a class="dropdown-item" href="#" data-filter="ordinary">Звичайні</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="app-main container py-4 py-lg-5">
+    <section class="hero-panel mb-4 mb-lg-5">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <h1 class="h3 mb-2">Мої замітки</h1>
+                <p>Адаптивний шаблон «Записника» на Bootstrap 5.3.3: картки заміток
+                    впорядковуються залежно від ширини екрана пристрою.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a class="btn btn-light btn-lg" href="form.html">+ Нова замітка</a>
+            </div>
+        </div>
+    </section>
+
+    <p class="text-secondary mb-3" id="notesSummary">Показано всі замітки: <strong id="notesCount">6</strong></p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 g-lg-4" id="notesList">
+        <div class="col note-item" data-note-id="1" data-importance="important">
+            <article class="card note-card important h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-danger importance-badge">Важлива</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">14.12.2026 · Робота</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="1">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col note-item" data-note-id="2" data-importance="ordinary">
+            <article class="card note-card ordinary h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-primary importance-badge">Звичайна</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">14.12.2026 · Навчання</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="2">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col note-item" data-note-id="3" data-importance="important">
+            <article class="card note-card important h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-danger importance-badge">Важлива</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">13.12.2026 · Покупки</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="3">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col note-item" data-note-id="4" data-importance="ordinary">
+            <article class="card note-card ordinary h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-primary importance-badge">Звичайна</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">12.12.2026 · Ідеї</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="4">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col note-item" data-note-id="5" data-importance="important">
+            <article class="card note-card important h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-danger importance-badge">Важлива</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">11.12.2026 · Дім</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="5">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="col note-item" data-note-id="6" data-importance="ordinary">
+            <article class="card note-card ordinary h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="card-title">Моя замітка</h2>
+                        <span class="badge text-bg-primary importance-badge">Звичайна</span>
+                    </div>
+                    <p class="card-text">Якийсь текст моєї замітки</p>
+                    <p class="note-meta">10.12.2026 · Плани</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-danger" app-act="remove-element" app-rel="6">Видалити</button>
+                        <a class="btn btn-sm btn-outline-primary" href="form.html">Редагувати</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<footer class="app-footer py-3">
+    <div class="container text-center">
+        <small>© Зінченко Кирило Русланович, група КН01-25-М</small>
+    </div>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

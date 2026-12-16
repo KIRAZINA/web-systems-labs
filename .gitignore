@@ -7,8 +7,10 @@ node_modules/
 # Сирі скриншоти та службові прев’ю не потрапляють у репозиторій
 reports/screenshots_lab1/
 reports/screenshots_lab2/
+reports/screenshots_lab3/
 reports/_preview/
 reports/_preview_lab2/
+reports/_preview_lab3/
 reports/*.pdf
 
 # Локальні інструменти

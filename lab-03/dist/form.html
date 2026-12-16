@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Записник — Нова замітка</title>
+    <!-- Bootstrap 5.3.2 CSS, локальна копія з CDN jsDelivr -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Записник</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Відкрити меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0 align-items-md-center gap-md-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="form.html">Додати</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">Показати</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="index.html" data-filter="all">Усі</a></li>
+                            <li><a class="dropdown-item" href="index.html" data-filter="important">Важливі</a></li>
+                            <li><a class="dropdown-item" href="index.html" data-filter="ordinary">Звичайні</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="app-main container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <div class="card form-card">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 mb-2">Нова замітка</h1>
+                    <p class="text-secondary mb-4">Заповніть поля та позначте, чи є замітка важливою.</p>
+
+                    <form id="noteForm" action="#" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="noteTitle" class="form-label">Назва</label>
+                            <input type="text" class="form-control" id="noteTitle"
+                                   name="title" placeholder="Моя замітка" required>
+                            <div class="invalid-feedback">Введіть назву замітки.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="noteText" class="form-label">Текст</label>
+                            <textarea class="form-control" id="noteText" name="text" rows="6"
+                                      placeholder="Якийсь текст моєї замітки" required></textarea>
+                            <div class="invalid-feedback">Введіть текст замітки.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="noteCategory" class="form-label">Категорія</label>
+                            <select class="form-select" id="noteCategory" name="category">
+                                <option value="work">Робота</option>
+                                <option value="study" selected>Навчання</option>
+                                <option value="home">Дім</option>
+                                <option value="ideas">Ідеї</option>
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="1"
+                                   id="isImportant" name="isImportant">
+                            <label class="form-check-label" for="isImportant">Важлива замітка</label>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <button type="submit" class="btn btn-primary">Додати</button>
+                            <a href="index.html" class="btn btn-outline-secondary">Скасувати</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<footer class="app-footer py-3">
+    <div class="container text-center">
+        <small>© Зінченко Кирило Русланович, група КН01-25-М</small>
+    </div>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
