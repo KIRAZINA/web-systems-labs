@@ -1,0 +1,38 @@
+{% extends 'base.twig' %}
+
+{% block title %}Записник — Головна{% endblock %}
+
+{% block content %}
+    <section class="hero-panel mb-4 mb-lg-5">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <h1 class="h3 mb-2">Мої замітки</h1>
+                <p>Сторінку згенеровано шаблонізатором Symfony Twig у кооперації зі Slim Framework 4:
+                    картки заміток одразу формуються на сервері з таблиці notes бази даних MySQL notes_app через Laravel Eloquent ORM.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a class="btn btn-light btn-lg" href="/form">+ Нова замітка</a>
+            </div>
+        </div>
+    </section>
+
+    <p class="text-secondary mb-3" id="notesSummary">
+        {% if filter == 'important' %}
+            Показано важливі замітки: <strong id="notesCount">{{ notes|length }}</strong> із {{ total }}
+        {% elseif filter == 'ordinary' %}
+            Показано звичайні замітки: <strong id="notesCount">{{ notes|length }}</strong> із {{ total }}
+        {% else %}
+            Показано всі замітки: <strong id="notesCount">{{ notes|length }}</strong>
+        {% endif %}
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 g-lg-4" id="notesList" data-filter="{{ filter }}">
+        {% for note in notes %}
+            {% include 'partials/note_card.twig' with {'note': note} only %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info" role="alert">Заміток поки що немає. Створіть першу на сторінці «Додати».</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

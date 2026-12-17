@@ -11,12 +11,14 @@ reports/screenshots_lab3/
 reports/screenshots_lab4/
 reports/screenshots_lab5/
 reports/screenshots_lab6/
+reports/screenshots_lab7/
 reports/_preview/
 reports/_preview_lab2/
 reports/_preview_lab3/
 reports/_preview_lab4/
 reports/_preview_lab5/
 reports/_preview_lab6/
+reports/_preview_lab7/
 reports/*.pdf
 
 # Локальні інструменти
@@ -30,3 +32,6 @@ __pycache__/
 lab-06/cache/*
 !lab-06/cache/.gitkeep
 !lab-06/cache/.htaccess
+lab-07/cache/*
+!lab-07/cache/.gitkeep
+!lab-07/cache/.htaccess

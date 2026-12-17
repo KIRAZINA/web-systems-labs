@@ -8,3 +8,4 @@
 - [Лабораторна робота № 4](lab-04/README.md) — патерни розробки архітектури: ООП, SOLID та система обліку товарів на PHP 8.2.
 - [Лабораторна робота № 5](lab-05/README.md) — back-end частина «Записника» на Slim Framework 4 з інтеграцією jQuery front-end.
 - [Лабораторна робота № 6](lab-06/README.md) — шаблонізатор Symfony Twig у кооперації зі Slim Framework 4 та контейнером PHP-DI.
+- [Лабораторна робота № 7](lab-07/README.md) — Laravel Eloquent ORM (illuminate/database) та MySQL у додатку «Записник».
