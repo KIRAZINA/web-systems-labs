@@ -1,0 +1,17 @@
+{
+    "name": "kn01-25-m/web-systems-lab-06",
+    "description": "Лабораторна робота № 6 — Twig і PHP-DI для додатку «Записник» на Slim Framework 4",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7",
+        "twig/twig": "^3.31",
+        "php-di/php-di": "^7.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

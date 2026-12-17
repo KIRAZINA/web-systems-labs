@@ -1,0 +1,52 @@
+{% extends 'base.twig' %}
+
+{% block title %}Записник — Нова замітка{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <div class="card form-card">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 mb-2">Нова замітка</h1>
+                    <p class="text-secondary mb-4">Заповніть поля та позначте, чи є замітка важливою.</p>
+
+                    <form id="noteForm" action="/api/add" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="noteTitle" class="form-label">Назва</label>
+                            <input type="text" class="form-control" id="noteTitle"
+                                   name="title" placeholder="Моя замітка" required>
+                            <div class="invalid-feedback">Введіть назву замітки.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="noteText" class="form-label">Текст</label>
+                            <textarea class="form-control" id="noteText" name="text" rows="6"
+                                      placeholder="Якийсь текст моєї замітки" required></textarea>
+                            <div class="invalid-feedback">Введіть текст замітки.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="noteCategory" class="form-label">Категорія</label>
+                            <select class="form-select" id="noteCategory" name="category">
+                                {% for value, label in categories %}
+                                    <option value="{{ value }}"{% if value == 'study' %} selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="1"
+                                   id="isImportant" name="isImportant">
+                            <label class="form-check-label" for="isImportant">Важлива замітка</label>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <button type="submit" class="btn btn-primary">Додати</button>
+                            <a href="/" class="btn btn-outline-secondary">Скасувати</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

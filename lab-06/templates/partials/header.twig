@@ -1,0 +1,36 @@
+{# Адаптивний navbar: активний пункт визначається змінною page #}
+{% set page = page|default('home') %}
+{% set filter = filter|default('all') %}
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">Записник</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Відкрити меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0 align-items-md-center gap-md-1">
+                    <li class="nav-item">
+                        <a class="nav-link{% if page == 'home' %} active{% endif %}"
+                           {% if page == 'home' %}aria-current="page"{% endif %} href="/">Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if page == 'form' %} active{% endif %}"
+                           {% if page == 'form' %}aria-current="page"{% endif %} href="/form">Додати</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle{% if filter != 'all' %} active{% endif %}" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">Показати</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item{% if filter == 'all' %} active{% endif %}" href="/?filter=all" data-filter="all">Усі</a></li>
+                            <li><a class="dropdown-item{% if filter == 'important' %} active{% endif %}" href="/?filter=important" data-filter="important">Важливі</a></li>
+                            <li><a class="dropdown-item{% if filter == 'ordinary' %} active{% endif %}" href="/?filter=ordinary" data-filter="ordinary">Звичайні</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
